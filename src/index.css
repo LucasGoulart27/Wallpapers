@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/*Responsividade*/
+@media screen and (max-width: 768px) { 
+    .Menu{
+        padding: 0.5rem;
+    }
+    .Search{
+        width: 76%;
+    }  
+}
