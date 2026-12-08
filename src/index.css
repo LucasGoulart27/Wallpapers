@@ -8,4 +8,21 @@
     .Search{
         width: 76%;
     }  
+    .Categoria{
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .Botoes{
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-items: flex-start;
+    }
+    .Botoes button{
+        width: 20%;
+    }
 }

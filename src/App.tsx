@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { FaMoon, FaSun, FaSearch } from "react-icons/fa";
+import { wallpapers } from "./data/wallpapers";
 
 function App() {
   const[darkMode, setDarkMode] = useState(false);
+  const[categoria, setCategoria] = useState("All");
 
   // Função de dark mode
   function DarkMode() {
@@ -16,6 +18,14 @@ function App() {
     "Oceano",
     "Minimalista"
   ]
+
+  // Categoria por wallpaper
+  const wallpapersFiltrados = wallpapers.filter((wallpaper) => {
+    if(categoria === "All") {
+      return true;
+    }
+    return wallpaper.categoria === categoria
+  });
   return(
     <div className={`w-full h-screen transition-all duration-300 ${darkMode ? "bg-gray-700" : "bg-gray-100"}`}>
       <div className={`Menu w-full h-20 flex items-center justify-between p-5 transition-all duration-300 ${darkMode ? "bg-gray-800" : "bg-gray-200"}`}>
@@ -32,11 +42,23 @@ function App() {
           </button>
         </div>
       </div>
-      <div className="w-full h-20 flex items-center justify-between p-5">
+      <div className="Categoria w-full flex items-center justify-around p-5">
         <h1 className={`text-3xl font-bold transition-all duration-300 ${darkMode ? "text-white" : "text-gray-700"}`}>Categorias:</h1>
-        <div className="flex items-center justify-center gap-3">
+        <div className="Botoes flex items-center justify-center flex-wrap gap-3">
           {buttons.map((btn) => (
-            <button key={btn} className={`w-32 h-10 cursor-pointer rounded-lg ${darkMode ? "bg-gray-800 text-white" : "bg-gray-300"}`}>{btn}</button>
+            <button key={btn} onClick={() => setCategoria(btn)} className={`w-32 h-10 cursor-pointer rounded-lg ${categoria === btn ? "bg-blue-500 text-white" : darkMode ? "bg-gray-800 text-white" : "bg-gray-300"}`}>{btn}</button>
+          ))}
+        </div>
+      </div>
+      <div className="w-full flex items-center justify-center flex-col gap-3">
+        <div className={`w-[90%] h-20 p-3 flex items-center justify-items-start rounded-lg border-l-4 border-l-blue-500 transition-all duration-300 ${darkMode ? "bg-gray-800" : "bg-gray-200"}`}>
+          <h1 className={`text-3xl font-bold ${darkMode ? "text-white" : "text-gray-700"}`}>Recent wallpapers</h1>
+        </div>
+        <div className={`w-full flex items-center justify-center flex-wrap gap-3 p-3 transition-all duration-300 ${darkMode ? "bg-gray-700" : "bg-gray-100"}`}>
+          {wallpapersFiltrados.map((wallpaper, index) => (
+            <div key={index} className={`w-96 h-52 rounded-lg border-4 transition-all duration-300 overflow-hidden ${darkMode ? "bg-gray-600 border-gray-500" : "bg-gray-300 border-gray-400"}`}>
+              <img src={wallpaper.imagem} alt={wallpaper.categoria} className="w-full h-full object-cover"/>
+            </div>
           ))}
         </div>
       </div>
