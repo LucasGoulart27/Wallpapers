@@ -57,7 +57,7 @@ function App() {
         <div className={`w-full flex items-center justify-center flex-wrap gap-3 p-3 transition-all duration-300 ${darkMode ? "bg-gray-700" : "bg-gray-100"}`}>
           {wallpapersFiltrados.map((wallpaper, index) => (
             <div key={index} className={`w-96 h-52 rounded-lg border-4 transition-all duration-300 overflow-hidden ${darkMode ? "bg-gray-600 border-gray-500" : "bg-gray-300 border-gray-400"}`}>
-              <img src={wallpaper.imagem} alt={wallpaper.categoria} className="w-full h-full object-cover"/>
+              <img src={wallpaper.imagem} alt={wallpaper.categoria} className="w-full h-full object-cover hover:scale-110 transition-all duration-300"/>
             </div>
           ))}
         </div>

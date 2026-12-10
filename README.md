@@ -22,4 +22,4 @@ Rode o server
 npm run dev
 ```
 
-Use `o + Enter` para abrir o `LocalHost`
+Use `o + Enter` para abrir o `Localhost` no seu navegador
